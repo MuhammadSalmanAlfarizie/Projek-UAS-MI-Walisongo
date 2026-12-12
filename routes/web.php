@@ -1,6 +1,7 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\ProfileController;
 
 use App\Http\Controllers\Admin\DashboardController
     as AdminDashboardController;
@@ -13,50 +14,96 @@ use App\Http\Controllers\Admin\GuruController;
 use App\Http\Controllers\Admin\KelasController;
 use App\Http\Controllers\Admin\JadwalPelajaranController;
 use App\Http\Controllers\Admin\PengumumanController;
+use App\Http\Controllers\Admin\UserController;
+
+// HALAMAN UTAMA
 
 Route::get('/', function () {
-    return view('welcome');
+    return redirect()->route('login');
 });
 
-Route::prefix('admin')->name('admin.')->group(function () {
+// REDIRECT DASHBOARD BERDASARKAN ROLE
 
-    Route::get('/dashboard', [
-        AdminDashboardController::class,
-        'index'
-    ])->name('dashboard');
+Route::get('/dashboard', function () {
 
-    Route::get('/siswa/{siswa}/foto', [
-        SiswaController::class,
-        'foto'
-    ])->name('siswa.foto');
+    if (auth()->user()->isAdmin()) {
+        return redirect()->route('admin.dashboard');
+    }
 
-    Route::get('/guru/{guru}/foto', [
-        GuruController::class,
-        'foto'
-    ])->name('guru.foto');
+    if (auth()->user()->isSiswa()) {
+        return redirect()->route('siswa.dashboard');
+    }
 
-    Route::resource('siswa', SiswaController::class)
-        ->parameters(['siswa' => 'siswa']);
+    abort(403);
 
-    Route::resource('guru', GuruController::class)
-        ->parameters(['guru' => 'guru']);
+})->middleware('auth')->name('dashboard');
 
-    Route::resource('kelas', KelasController::class)
-        ->parameters(['kelas' => 'kelas']);
+// PROFIL PENGGUNA
 
-    Route::resource('jadwal', JadwalPelajaranController::class)
-        ->parameters(['jadwal' => 'jadwal']);
+Route::middleware('auth')->group(function () {
 
-    Route::resource('pengumuman', PengumumanController::class)
-        ->parameters(['pengumuman' => 'pengumuman']);
+    Route::get('/profile', [
+        ProfileController::class, 'edit'
+    ])->name('profile.edit');
+
+    Route::patch('/profile', [
+        ProfileController::class, 'update'
+    ])->name('profile.update');
 
 });
 
-Route::prefix('siswa')->name('siswa.')->group(function () {
+// POV ADMIN
 
-    Route::get('/dashboard', [
-        SiswaDashboardController::class,
-        'index'
-    ])->name('dashboard');
+Route::prefix('admin')
+    ->name('admin.')
+    ->middleware(['auth', 'role:admin'])
+    ->group(function () {
 
-});
+        Route::get('/dashboard', [
+            AdminDashboardController::class, 'index'
+        ])->name('dashboard');
+
+        Route::get('/siswa/{siswa}/foto', [
+            SiswaController::class, 'foto'
+        ])->name('siswa.foto');
+
+        Route::get('/guru/{guru}/foto', [
+            GuruController::class, 'foto'
+        ])->name('guru.foto');
+
+        Route::resource('siswa', SiswaController::class)
+            ->parameters(['siswa' => 'siswa']);
+
+        Route::resource('guru', GuruController::class)
+            ->parameters(['guru' => 'guru']);
+
+        Route::resource('kelas', KelasController::class)
+            ->parameters(['kelas' => 'kelas']);
+
+        Route::resource('jadwal', JadwalPelajaranController::class)
+            ->parameters(['jadwal' => 'jadwal']);
+
+        Route::resource('pengumuman', PengumumanController::class)
+            ->parameters(['pengumuman' => 'pengumuman']);
+
+        Route::get('/pengguna', [UserController::class, 'index'])
+            ->name('pengguna.index');
+
+    });
+
+// POV SISWA
+
+Route::prefix('siswa')
+    ->name('siswa.')
+    ->middleware(['auth', 'role:siswa'])
+    ->group(function () {
+
+        Route::get('/dashboard', [
+            SiswaDashboardController::class, 'index'
+        ])->name('dashboard');
+
+    });
+
+// AUTENTIKASI BREEZE
+
+require __DIR__.'/auth.php';

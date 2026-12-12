@@ -69,18 +69,35 @@
 
                 <li class="sidebar-title">Pengaturan</li>
 
-                <li class="sidebar-item">
-                    <a href="#" class="sidebar-link">
+                <li class="sidebar-item
+    {{ request()->routeIs('profile.*') ? 'active' : '' }}">
+
+                    <a href="{{ route('profile.edit') }}" class="sidebar-link">
+
                         <i class="bi bi-person-circle"></i>
-                        <span>Profil</span>
+
+                        <span>Profil Saya</span>
+
                     </a>
+
                 </li>
 
                 <li class="sidebar-item">
-                    <a href="#" class="sidebar-link">
-                        <i class="bi bi-box-arrow-right"></i>
-                        <span>Logout</span>
-                    </a>
+
+                    <form action="{{ route('logout') }}" method="POST">
+
+                        @csrf
+
+                        <button type="submit" class="sidebar-link border-0 bg-transparent w-100 text-start">
+
+                            <i class="bi bi-box-arrow-right"></i>
+
+                            <span>Logout</span>
+
+                        </button>
+
+                    </form>
+
                 </li>
 
             </ul>

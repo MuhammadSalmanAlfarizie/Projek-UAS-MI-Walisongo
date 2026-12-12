@@ -146,9 +146,10 @@
 
                 {{-- Data Pengguna --}}
 
-                <li class="sidebar-item">
+                <li class="sidebar-item
+    {{ request()->routeIs('admin.pengguna.*') ? 'active' : '' }}">
 
-                    <a href="#" class="sidebar-link">
+                    <a href="{{ route('admin.pengguna.index') }}" class="sidebar-link">
 
                         <i class="bi bi-person-lines-fill"></i>
 
@@ -164,13 +165,14 @@
 
                 {{-- Profil --}}
 
-                <li class="sidebar-item">
+                <li class="sidebar-item
+    {{ request()->routeIs('profile.*') ? 'active' : '' }}">
 
-                    <a href="#" class="sidebar-link">
+                    <a href="{{ route('profile.edit') }}" class="sidebar-link">
 
                         <i class="bi bi-person-circle"></i>
 
-                        <span>Profil</span>
+                        <span>Profil Saya</span>
 
                     </a>
 
@@ -180,13 +182,19 @@
 
                 <li class="sidebar-item">
 
-                    <a href="#" class="sidebar-link">
+                    <form action="{{ route('logout') }}" method="POST">
 
-                        <i class="bi bi-box-arrow-right"></i>
+                        @csrf
 
-                        <span>Logout</span>
+                        <button type="submit" class="sidebar-link border-0 bg-transparent w-100 text-start">
 
-                    </a>
+                            <i class="bi bi-box-arrow-right"></i>
+
+                            <span>Logout</span>
+
+                        </button>
+
+                    </form>
 
                 </li>
 

@@ -32,6 +32,8 @@ class PengumumanController extends Controller
             'isi' => 'required|string',
         ]);
 
+        $data['user_id'] = $request->user()->id;
+
         Pengumuman::create($data);
 
         return redirect()
@@ -58,7 +60,8 @@ class PengumumanController extends Controller
     public function update(
         Request $request,
         Pengumuman $pengumuman
-    ) {
+    )
+    {
         $data = $request->validate([
             'judul' => 'required|string|max:200',
             'isi' => 'required|string',
