@@ -39,29 +39,29 @@
 
                 <li class="sidebar-title">Akademik</li>
 
-                <li class="sidebar-item">
-                    <a href="#" class="sidebar-link">
-                        <i class="bi bi-person-vcard-fill"></i>
+                <li class="sidebar-item {{ request()->routeIs('siswa.data-diri') ? 'active' : '' }}">
+                    <a href="{{ route('siswa.data-diri') }}" class="sidebar-link">
+                        <i class="bi bi-person-badge-fill"></i>
                         <span>Data Diri</span>
                     </a>
                 </li>
 
-                <li class="sidebar-item">
-                    <a href="#" class="sidebar-link">
+                <li class="sidebar-item {{ request()->routeIs('siswa.kelas') ? 'active' : '' }}">
+                    <a href="{{ route('siswa.kelas') }}" class="sidebar-link">
                         <i class="bi bi-door-open-fill"></i>
                         <span>Kelas Saya</span>
                     </a>
                 </li>
 
-                <li class="sidebar-item">
-                    <a href="#" class="sidebar-link">
+                <li class="sidebar-item {{ request()->routeIs('siswa.jadwal') ? 'active' : '' }}">
+                    <a href="{{ route('siswa.jadwal') }}" class="sidebar-link">
                         <i class="bi bi-calendar-week-fill"></i>
                         <span>Jadwal Pelajaran</span>
                     </a>
                 </li>
 
-                <li class="sidebar-item">
-                    <a href="#" class="sidebar-link">
+                <li class="sidebar-item {{ request()->routeIs('siswa.pengumuman') ? 'active' : '' }}">
+                    <a href="{{ route('siswa.pengumuman') }}" class="sidebar-link">
                         <i class="bi bi-megaphone-fill"></i>
                         <span>Pengumuman</span>
                     </a>
@@ -69,35 +69,24 @@
 
                 <li class="sidebar-title">Pengaturan</li>
 
-                <li class="sidebar-item
-    {{ request()->routeIs('profile.*') ? 'active' : '' }}">
-
+                <li class="sidebar-item {{ request()->routeIs('profile.*') ? 'active' : '' }}">
                     <a href="{{ route('profile.edit') }}" class="sidebar-link">
-
                         <i class="bi bi-person-circle"></i>
-
                         <span>Profil Saya</span>
-
                     </a>
-
                 </li>
 
                 <li class="sidebar-item">
-
                     <form action="{{ route('logout') }}" method="POST">
-
                         @csrf
 
                         <button type="submit" class="sidebar-link border-0 bg-transparent w-100 text-start">
 
                             <i class="bi bi-box-arrow-right"></i>
-
                             <span>Logout</span>
 
                         </button>
-
                     </form>
-
                 </li>
 
             </ul>

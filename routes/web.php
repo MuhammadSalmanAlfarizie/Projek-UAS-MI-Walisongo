@@ -1,3 +1,4 @@
+
 <?php
 
 use Illuminate\Support\Facades\Route;
@@ -15,6 +16,8 @@ use App\Http\Controllers\Admin\KelasController;
 use App\Http\Controllers\Admin\JadwalPelajaranController;
 use App\Http\Controllers\Admin\PengumumanController;
 use App\Http\Controllers\Admin\UserController;
+use App\Http\Controllers\Admin\SiswaAkunController;
+use App\Http\Controllers\Siswa\AkademikController;
 
 // HALAMAN UTAMA
 
@@ -71,6 +74,14 @@ Route::prefix('admin')
             GuruController::class, 'foto'
         ])->name('guru.foto');
 
+        Route::get('/siswa/{siswa}/akun', [
+            SiswaAkunController::class, 'edit'
+        ])->name('siswa.akun.edit');
+
+        Route::put('/siswa/{siswa}/akun', [
+            SiswaAkunController::class, 'update'
+        ])->name('siswa.akun.update');
+
         Route::resource('siswa', SiswaController::class)
             ->parameters(['siswa' => 'siswa']);
 
@@ -86,8 +97,9 @@ Route::prefix('admin')
         Route::resource('pengumuman', PengumumanController::class)
             ->parameters(['pengumuman' => 'pengumuman']);
 
-        Route::get('/pengguna', [UserController::class, 'index'])
-            ->name('pengguna.index');
+        Route::get('/pengguna', [
+            UserController::class, 'index'
+        ])->name('pengguna.index');
 
     });
 
@@ -101,6 +113,26 @@ Route::prefix('siswa')
         Route::get('/dashboard', [
             SiswaDashboardController::class, 'index'
         ])->name('dashboard');
+
+        Route::get('/data-diri', [
+            AkademikController::class, 'dataDiri'
+        ])->name('data-diri');
+
+        Route::get('/kelas', [
+            AkademikController::class, 'kelasSaya'
+        ])->name('kelas');
+
+        Route::get('/jadwal', [
+            AkademikController::class, 'jadwal'
+        ])->name('jadwal');
+
+        Route::get('/pengumuman', [
+            AkademikController::class, 'pengumuman'
+        ])->name('pengumuman');
+
+        Route::get('/foto', [
+            AkademikController::class, 'foto'
+        ])->name('foto');
 
     });
 

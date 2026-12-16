@@ -66,11 +66,6 @@
                             Sistem Informasi Akademik
                         </h4>
 
-                        <p class="mt-3">
-                            Kemudahan akses informasi akademik
-                            dalam satu sistem terintegrasi.
-                        </p>
-
                     </div>
 
                 </div>
